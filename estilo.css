@@ -1,7 +1,9 @@
 :root{color-scheme:dark;
   --bg:#160d08;
   --fg:#fff;
-  --muted:#bfb4a6}
+  --muted:#bfb4a6;
+  --color-acento-naranja:#ff7a3d;        /* Naranja cálido luminoso para fondos oscuros (Hero, Ofertas, Pie de página) */
+  --color-acento-naranja-claro:#d4602c}  /* Naranja terracota con alto contraste para fondos claros (Por qué elegirnos) */
 *{box-sizing:border-box;margin:0}
 html,body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
 .hero{position:relative;min-height:100vh;
@@ -9,43 +11,245 @@ html,body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-
   background:radial-gradient(circle at 55% 45%,#5a2f1b 0,#2a150c 30%,#160d08 65%)
 }
 
-/* Menú */
-nav{position:relative;
-  z-index:5;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 28px;
-  font-size:10px;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  font-weight:700}
-nav .l{display:flex;
-  gap:44px}
-nav .logo{position:absolute;
-  left:50%;
-  transform:translateX(-50%);font-size:15px;
-  text-transform:none;
-  letter-spacing:-.02em;
-  font-weight:800}
-nav .logo sup{font-size:6px}
-
-
-/* ===== MENÚ FIJO ===== */
-nav{position:absolute;
+/* ===== MENÚ DE NAVEGACIÓN ===== */
+.it-nav{
+  position:fixed;
   top:0;
   left:0;
   width:100%;
-  color:#fff;
-  mix-blend-mode:difference}   /* blanco sobre fondo oscuro, negro sobre fondo crema */
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 28px;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--fg);
 
-/* Como el menú ya no ocupa espacio en el hero, se compensa para que nada suba */
+  /* Ajuste 2: Fondo semitransparente cálido y vidrio esmerilado en el hero */
+  background:rgba(30, 18, 12, 0.65);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:0 4px 20px rgba(0, 0, 0, 0.25);
+
+  /* Ajuste 1: Transición fluida con transform para rendimiento óptimo */
+  transform:translateY(0);
+  transition:transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+             background 0.3s ease,
+             border-color 0.3s ease,
+             box-shadow 0.3s ease,
+             backdrop-filter 0.3s ease,
+             padding 0.3s ease;
+  will-change:transform;
+}
+
+/* Ocultar barra al scrollear hacia abajo */
+.it-nav--hidden{
+  transform:translateY(-100%);
+}
+
+/* Estado al desplazarse por la página (mayor contraste sobre fondos oscuros y claros) */
+.it-nav--scrolled{
+  background:rgba(22, 13, 8, 0.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:0 10px 30px rgba(0, 0, 0, 0.45);
+  padding:13px 28px;
+}
+
+/* Enlaces a la izquierda */
+.nav-menu-wrapper{
+  display:flex;
+  align-items:center;
+  max-width:calc(50% - 100px); /* Garantiza espacio de sobra antes del logo central */
+}
+.nav-menu{
+  display:flex;
+  align-items:center;
+  list-style:none;
+  margin:0;
+  padding:0;
+  gap:clamp(12px, 2vw, 28px);
+}
+.nav-item{position:relative}
+
+/* Enlaces individuales con sombreado al pasar el cursor */
+.nav-link{
+  display:inline-block;
+  color:inherit;
+  text-decoration:none;
+  font-family:inherit;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:8px 14px;
+  border-radius:10px;
+  transition:background .25s ease, opacity .25s ease;
+}
+.nav-link:hover,
+.nav-link:focus-visible{
+  background:rgba(255,255,255,.14);
+  outline:none;
+}
+
+/* Atenuación suave entre los enlaces al pasar el cursor */
+.nav-menu:hover .nav-item > .nav-link{opacity:.45}
+.nav-menu:hover .nav-item:hover > .nav-link,
+.nav-menu:focus-within .nav-link:focus-visible{opacity:1}
+
+/* Logo al centro con suficiente distancia */
+.it-nav .logo{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:15px;
+  text-transform:none;
+  letter-spacing:-.02em;
+  font-weight:800;
+  color:#fff;
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:10px;
+  transition:background .25s ease;
+  white-space:nowrap;
+}
+.it-nav .logo sup{font-size:6px}
+.it-nav .logo:hover{background:rgba(255,255,255,.14)}
+
+/* Botón Comprar ahora a la derecha (se pone naranja en hover) */
+.it-nav .nav-cta{
+  color:#fff;
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  transition:background .25s ease, border-color .25s ease, transform .2s ease;
+}
+.it-nav .nav-cta:hover{
+  background:#ff7a3d;
+  border-color:#ff7a3d;
+  transform:translateY(-1px);
+}
+
+/* Compensación de espacio para que el hero no se tape por el menú fijo */
 .copy{padding-top:calc(11vh + 52px)}
 
 @media(max-width:700px){
   .copy{padding-top:calc(6vh + 52px)}
 }
-/* ===== FIN MENÚ FIJO ===== */
+
+/* Botón hamburguesa (oculto en escritorio) */
+.nav-toggle{display:none}
+
+/* Telón de fondo (backdrop) */
+.nav-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s ease, visibility .3s ease;
+  z-index:999;
+}
+.nav-backdrop.is-active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* ========================================================
+   RESPONSIVO: MENÚ HAMBURGUESA EN MÓVIL
+   ======================================================== */
+@media(max-width:800px){
+  .it-nav{padding:14px 20px}
+
+  /* Mostrar botón hamburguesa */
+  .nav-toggle{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    width:24px;
+    height:18px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:0;
+    z-index:1002;
+  }
+  .nav-toggle__line{
+    width:100%;
+    height:2px;
+    background:#fff;
+    border-radius:2px;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle.is-active .nav-toggle__line:nth-child(1){
+    transform:translateY(8px) rotate(45deg);
+  }
+  .nav-toggle.is-active .nav-toggle__line:nth-child(2){
+    opacity:0;
+  }
+  .nav-toggle.is-active .nav-toggle__line:nth-child(3){
+    transform:translateY(-8px) rotate(-45deg);
+  }
+
+  /* Cajón lateral deslizable del menú */
+  .nav-menu-wrapper{
+    position:fixed;
+    top:0;
+    left:0;
+    width:80%;
+    max-width:290px;
+    height:100vh;
+    height:100dvh;
+    background:#160d08;
+    border-right:1px solid rgba(255,255,255,.1);
+    padding:76px 20px 30px;
+    overflow-y:auto;
+    transform:translateX(-100%);
+    transition:transform .32s cubic-bezier(.16,1,.3,1);
+    z-index:1001;
+    box-shadow:10px 0 35px rgba(0,0,0,.7);
+    max-width:290px;
+  }
+  .nav-menu-wrapper.is-open{
+    transform:translateX(0);
+  }
+
+  /* Estructura vertical */
+  .nav-menu{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    width:100%;
+  }
+  .nav-item{width:100%}
+
+  .nav-link{
+    display:block;
+    width:100%;
+    padding:14px 16px;
+    font-size:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,.04);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible{
+    background:rgba(255,255,255,.14);
+  }
+}
+/* ===== FIN MENÚ DE NAVEGACIÓN ===== */
 
 /* Texto */
 .copy{position:relative;
@@ -69,7 +273,8 @@ h1 em{display:block;
   font-weight:400;
   font-size:.9em;
   margin-top:6px;
-  letter-spacing:0}
+  letter-spacing:0;
+  color:var(--color-acento-naranja)}
 .sub{margin-top:24px;
   font-size:10px;
   line-height:1.5;
@@ -95,35 +300,8 @@ h1 em{display:block;
   text-transform:uppercase;
   font-weight:700}
 
-/* ===== ENLACES DEL MENÚ ===== */
+/* Desplazamiento suave al navegar por anclas */
 html{scroll-behavior:smooth}
-
-nav a{
-  color:inherit;
-  text-decoration:none;
-  position:relative;
-  padding:8px 14px;
-  margin:-8px -14px;
-  border-radius:10px;
-  transition:opacity .25s ease, background .25s ease;
-}
-nav{z-index:100}
-
-/* Sombreado al pasar el cursor (igual que "Volver a la tienda") */
-nav a:hover,
-nav a:focus-visible{
-  background:rgba(255,255,255,.14);
-}
-
-/* Los demás enlaces se atenúan y el que tienes encima resalta */
-nav:hover a{opacity:.45}
-nav:hover a:hover{opacity:1}
-
-/* El logo también se sombrea, pero sin mover su posición */
-nav .logo{margin:0; padding:8px 14px}
-
-nav a:focus-visible{outline:none}
-/* ===== FIN ENLACES DEL MENÚ ===== */
 
 /* Escena 3D */
 .stage{position:absolute;right:0;
@@ -195,7 +373,6 @@ nav a:focus-visible{outline:none}
 
 /* Móvil */
 @media(max-width:700px){
-  nav .l{display:none}
   .copy{padding-top:6vh}
   .hero{min-height:760px}
   .stage{width:100%;height:56%}
@@ -405,7 +582,7 @@ nav a:focus-visible{outline:none}
   font-weight:400;
   font-size:.55em;
   letter-spacing:0;
-  color:#ff7a3d;
+  color:var(--color-acento-naranja);
   margin-top:10px;
 }
 
@@ -541,7 +718,7 @@ nav a:focus-visible{outline:none}
 .it-por__titulo em{
   display:block; font-family:"Mrs Saint Delafield",cursive; font-style:normal;
   text-transform:none; font-weight:400; font-size:.6em; margin-top:8px; letter-spacing:0;
-  color:#d4602c;
+  color:var(--color-acento-naranja-claro);
 }
 
 /* Cuatro razones */
@@ -642,7 +819,7 @@ nav a:focus-visible{outline:none}
 }
 .it-foot__cursiva{
   display:block; margin-top:6px;
-  font-family:"Mrs Saint Delafield",cursive; font-size:38px; color:#ff7a3d;
+  font-family:"Mrs Saint Delafield",cursive; font-size:38px; color:var(--color-acento-naranja);
 }
 
 /* Columnas */
