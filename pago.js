@@ -147,7 +147,7 @@ const BANCOS = [
   ["1800", "lafise",      "Banco Lafise"],
   ["1900", "vimenca",     "Banco Vimenca"],
   ["2000", "bdi",         "Banco BDI"],
-  ["2100", "lopezdeharo", "Banco López de Haro"], 
+  ["2100", "lopezdeharo", "Banco López de Haro"],
   ["2200", "banesco",     "Banesco"],
   ["2300", "ademi",       "Banco Ademi"],
   ["2400", "jmmb",        "JMMB Bank"],
